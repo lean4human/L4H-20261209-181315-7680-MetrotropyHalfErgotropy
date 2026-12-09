@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181315-7680-MetrotropyHalfErgotropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, Hermitian Hamiltonian $H$ on $\\mathbb{C}^d$, and density matrix $\\rho$ with $H\\rho\\ne\\rho H$, is the metrotropy $\\mathcal M(H,\\rho)$ at most half the ergotropy $\\mathcal W(H,\\rho)$? The proposition to prove or refute is\n$$\\mathcal M(H,\\rho)\\le \\tfrac12\\mathcal W(H,\\rho)$$\nfor all such $d,H,\\rho$.",
+          "title": "Solfanelli–Buffoni–Cuccoli–Campisi’s half-ergotropy question for non-stationary states",
+          "value": "This asks whether the factor of one half in the stationary-state bound still limits the energy extracted by measuring a state that does not commute with its Hamiltonian."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$、$\\mathbb{C}^d$ 上的厄米哈密顿量 $H$，以及满足 $H\\rho\\ne\\rho H$ 的密度矩阵 $\\rho$，最大测量提能（metrotropy）$\\mathcal M(H,\\rho)$ 是否至多为最大酉提能（ergotropy）$\\mathcal W(H,\\rho)$ 的一半？请证明或否证下列不等式对所有这样的 $d,H,\\rho$ 成立。\n$$\\mathcal M(H,\\rho)\\le \\tfrac12\\mathcal W(H,\\rho).$$",
+          "title": "Solfanelli–Buffoni–Cuccoli–Campisi 关于非定态测量提能半界的问题",
+          "value": "这个问题考察，当状态与哈密顿量不对易时，定态结论中的二分之一因子是否仍限制投影测量可提取的能量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrea Solfanelli",
+          "Lorenzo Buffoni",
+          "Alessandro Cuccoli",
+          "Michele Campisi"
+        ],
+        "locator": "§3.1 “Remarks,” printed and PDF p. 8, immediately after Eq. (41), sentence beginning “Whether the relation”. The non-stationary optimizations are in Eqs. (39)–(40).",
+        "path": "README.md",
+        "prior_credit": "Solfanelli, Buffoni, Cuccoli and Campisi posed the general non-stationary question in §3.1. The paper gives the stationary half bound in Eq. (38), the general bound M ≤ W in Eq. (41), and M = W/2 for two-level systems in §4.2. The cited fixed TrureTuring declaration refutes the universal non-stationary half bound with a four-level counterexample.",
+        "revision": "3a66e92d8f6e8dfc9872342209c9776c7c74ffa8",
+        "sha256": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf"
+      },
+      "state": "preparing",
+      "target_digest": "c222a00683b6a9292065e9af819b9757b2249732cd93fffb2499af12615905ae"
+    }
+  }
 }
