@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, Hermitian Hamiltonian $H$ on $\\mathbb{C}^d$, and density matrix $\\rho$ with $H\\rho\\ne\\rho H$, is the metrotropy $\\mathcal M(H,\\rho)$ at most half the ergotropy $\\mathcal W(H,\\rho)$?",
+      "id": "universal-domain-and-hypotheses",
+      "lean_fragment": "  ∀ (d : ℕ) (H ρ : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → (ρ.PosSemidef ∧ ρ.trace = 1) → H * ρ ≠ ρ * H →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite with $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "density-matrix",
+      "lean_fragment": "(ρ.PosSemidef ∧ ρ.trace = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any state $\\sigma$ write $E_H(\\sigma)=\\operatorname{Re}\\operatorname{Tr}(H\\sigma)$, which equals $\\operatorname{Tr}(H\\sigma)$ for Hermitian $H,\\sigma$.",
+      "id": "energy-functional",
+      "lean_fragment": "noncomputable def HalfErgotropyProblem.energy {d : ℕ}\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (H * ρ).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $U\\in\\mathrm{U}(d)$ with columns $u_k$, let $P_k=u_ku_k^\\dagger$.",
+      "id": "unitary-columns-and-rank-one-projectors",
+      "lean_fragment": "noncomputable def HalfErgotropyProblem.projector {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (k : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  let column : Fin d → ℂ := fun i => U.val i k\n  Matrix.vecMulVec column (star column)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete rank-one projective measurement with its outcome discarded gives $\\Phi_U(\\rho)=\\sum_{k=1}^d P_k\\rho P_k$.",
+      "id": "nonselective-measurement",
+      "lean_fragment": "noncomputable def HalfErgotropyProblem.measured {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ k : Fin d, HalfErgotropyProblem.projector U k * ρ * HalfErgotropyProblem.projector U k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\n\\mathcal M(H,\\rho)&=E_H(\\rho)-\\min_{U\\in\\mathrm{U}(d)}E_H(\\Phi_U(\\rho)),\\\\\n\\mathcal W(H,\\rho)&=E_H(\\rho)-\\min_{V\\in\\mathrm{U}(d)}E_H(V\\rho V^\\dagger).\n\\end{aligned}$$",
+      "id": "two-optimal-extractions",
+      "lean_fragment": "noncomputable def HalfErgotropyProblem.metrotropy {d : ℕ}\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  HalfErgotropyProblem.energy H ρ - sInf {e : ℝ | ∃ U : Matrix.unitaryGroup (Fin d) ℂ,\n    e = HalfErgotropyProblem.energy H (HalfErgotropyProblem.measured U ρ)}\n\n/-- Maximum energy extractable by a unitary operation. -/\nnoncomputable def HalfErgotropyProblem.ergotropy {d : ℕ}\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  HalfErgotropyProblem.energy H ρ - sInf {e : ℝ | ∃ V : Matrix.unitaryGroup (Fin d) ℂ,\n    e = HalfErgotropyProblem.energy H (V.val * ρ * V.val.conjTranspose)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal M(H,\\rho)\\le \\tfrac12\\mathcal W(H,\\rho)$$\nfor all such $d,H,\\rho$.",
+      "id": "half-bound-direction",
+      "lean_fragment": "HalfErgotropyProblem.metrotropy H ρ ≤ HalfErgotropyProblem.ergotropy H ρ / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a66e92d8f6e8dfc9872342209c9776c7c74ffa8",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates the universal half bound by writing both optima as real-energy infima. It supports a direct comparison with the registered TrureTuring refutation.",
+      "credit": "Solfanelli, Buffoni, Cuccoli and Campisi posed the question in 2019 and proved the two-level equality. The cited TrureTuring declaration supplies the later four-level formal refutation.",
+      "motivation": "The stationary half-ergotropy theorem prompts a precise question about how much energy a measurement can extract when the initial density matrix does not commute with its Hamiltonian.",
+      "statement": "For every positive integer $d$, Hermitian Hamiltonian $H$ on $\\mathbb{C}^d$, and density matrix $\\rho$ with $H\\rho\\ne\\rho H$, is the metrotropy $\\mathcal M(H,\\rho)$ at most half the ergotropy $\\mathcal W(H,\\rho)$? The proposition to prove or refute is\n$$\\mathcal M(H,\\rho)\\le \\tfrac12\\mathcal W(H,\\rho)$$\nfor all such $d,H,\\rho$.",
+      "title": "Solfanelli–Buffoni–Cuccoli–Campisi’s half-ergotropy question for non-stationary states"
+    },
+    "zh": {
+      "contribution": "冻结目标把两种提能刻画为初态能量减去相应的末态能量下确界，并固定同一全称半界，供已有形式化否证直接对接。",
+      "credit": "Solfanelli、Buffoni、Cuccoli 与 Campisi 在 2019 年提出非定态半界问题，并给出二能级等式。固定提交中的 TrureTuring 声明提供四能级形式化否证。",
+      "motivation": "定态下的半界给出测量提能与酉提能的比较。原题考察初态与哈密顿量不对易时，这个比例是否仍能约束测量提能。",
+      "statement": "对每个正整数 $d$、$\\mathbb{C}^d$ 上的厄米哈密顿量 $H$，以及满足 $H\\rho\\ne\\rho H$ 的密度矩阵 $\\rho$，最大测量提能（metrotropy）$\\mathcal M(H,\\rho)$ 是否至多为最大酉提能（ergotropy）$\\mathcal W(H,\\rho)$ 的一半？请证明或否证下列不等式对所有这样的 $d,H,\\rho$ 成立。\n$$\\mathcal M(H,\\rho)\\le \\tfrac12\\mathcal W(H,\\rho).$$",
+      "title": "Solfanelli–Buffoni–Cuccoli–Campisi 关于非定态测量提能半界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181315-7680-MetrotropyHalfErgotropy",
+  "review_scope": {
+    "boundary_cases": "The hypotheses exclude d = 0 by trace and d = 1 by commutation. Mixed and pure states are allowed, and the non-strict inequality allows equality.",
+    "correspondence": {
+      "conclusion": "The Lean target asserts metrotropy H ρ ≤ ergotropy H ρ / 2 universally under those hypotheses, preserving the positive proposition that the paper asks about.",
+      "correspondence": "Eqs. (3)–(4), (11)–(12), and (39)–(40) define the same energies and endpoints. Orthonormal bases are exactly the columns of unitaries and both continuous final energies attain minima on U(d).",
+      "definitions": "Energy is Re Tr(Hσ). The measurement consists of a complete orthonormal basis of rank-one projectors with the result discarded. The competing operation is arbitrary unitary conjugation.",
+      "hypotheses": "Take a finite-dimensional complex Hilbert space, a Hermitian Hamiltonian and a positive semidefinite trace-one initial state that does not commute with the Hamiltonian.",
+      "reviewer": "site-review-LXElOyu-MKY-ZWQHJrjAXG-W4CUlw8EhMRjRFTU3Vfs",
+      "scope": "The target concerns complete rank-one non-selective measurements on finite systems. The stationary theorem, two-level result and higher-rank research direction have distinct scopes.",
+      "source_statement": "In §3.1, p. 8, the first sentence after Eq. (41) asks whether M ≤ W/2 holds when [H,ρ] is nonzero. The frozen prose states the question for every finite system."
+    },
+    "dependencies": "The frozen target imports Mathlib. The mathematical correspondence uses trace cyclicity, the unitary description of orthonormal bases, and continuity and compactness for both infima.",
+    "domains": "Matrices over ℂ indexed on Fin d represent all finite complex systems. The two optimizations separately range over all elements of Matrix.unitaryGroup (Fin d) ℂ.",
+    "nonvacuity": "In dimension two a rank-one projector onto (1,1)/√2 is a density matrix and fails to commute with diag(0,1). Thus the non-stationary hypotheses are jointly satisfiable.",
+    "preparer": "site-publication-3a66e92d8f6e8dfc9872342209c9776c7c74ffa8",
+    "reviewer": "site-review-LXElOyu-MKY-ZWQHJrjAXG-W4CUlw8EhMRjRFTU3Vfs",
+    "source_sha256": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf",
+    "target_digest": "c222a00683b6a9292065e9af819b9757b2249732cd93fffb2499af12615905ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrea Solfanelli",
+      "Lorenzo Buffoni",
+      "Alessandro Cuccoli",
+      "Michele Campisi"
+    ],
+    "locator": "§3.1 “Remarks,” printed and PDF p. 8, immediately after Eq. (41), sentence beginning “Whether the relation”. The non-stationary optimizations are in Eqs. (39)–(40).",
+    "path": "README.md",
+    "prior_credit": "Solfanelli, Buffoni, Cuccoli and Campisi posed the general non-stationary question in §3.1. The paper gives the stationary half bound in Eq. (38), the general bound M ≤ W in Eq. (41), and M = W/2 for two-level systems in §4.2. The cited fixed TrureTuring declaration refutes the universal non-stationary half bound with a four-level counterexample.",
+    "revision": "3a66e92d8f6e8dfc9872342209c9776c7c74ffa8",
+    "sha256": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf"
+  },
+  "source_digest": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf",
+  "sources": {
+    "README.md": {
+      "sha256": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix\n\n/-- Energy expectation of a state `ρ` with Hamiltonian `H`. -/\nnoncomputable def HalfErgotropyProblem.energy {d : ℕ}\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (H * ρ).trace.re\n\n/-- The rank-one projector onto column `k` of a unitary. -/\nnoncomputable def HalfErgotropyProblem.projector {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (k : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  let column : Fin d → ℂ := fun i => U.val i k\n  Matrix.vecMulVec column (star column)\n\n/-- The state after the projective measurement, with its outcome discarded. -/\nnoncomputable def HalfErgotropyProblem.measured {d : ℕ}\n    (U : Matrix.unitaryGroup (Fin d) ℂ) (ρ : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ k : Fin d, HalfErgotropyProblem.projector U k * ρ * HalfErgotropyProblem.projector U k\n\n/-- Maximum energy extractable by a complete rank-one projective measurement. -/\nnoncomputable def HalfErgotropyProblem.metrotropy {d : ℕ}\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  HalfErgotropyProblem.energy H ρ - sInf {e : ℝ | ∃ U : Matrix.unitaryGroup (Fin d) ℂ,\n    e = HalfErgotropyProblem.energy H (HalfErgotropyProblem.measured U ρ)}\n\n/-- Maximum energy extractable by a unitary operation. -/\nnoncomputable def HalfErgotropyProblem.ergotropy {d : ℕ}\n    (H ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  HalfErgotropyProblem.energy H ρ - sInf {e : ℝ | ∃ V : Matrix.unitaryGroup (Fin d) ℂ,\n    e = HalfErgotropyProblem.energy H (V.val * ρ * V.val.conjTranspose)}\n\n/-- The proposed half-ergotropy bound from arXiv:1905.10262v2, §3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (H ρ : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → (ρ.PosSemidef ∧ ρ.trace = 1) → H * ρ ≠ ρ * H →\n      HalfErgotropyProblem.metrotropy H ρ ≤ HalfErgotropyProblem.ergotropy H ρ / 2\n",
+    "state": "preparing",
+    "target_digest": "c222a00683b6a9292065e9af819b9757b2249732cd93fffb2499af12615905ae"
+  },
+  "target_id": "proposition"
+}

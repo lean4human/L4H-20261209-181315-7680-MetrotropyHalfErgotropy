@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty matrix has trace zero at d = 0, so cannot be a density matrix. At d = 1 all matrices commute. The first nonempty non-stationary domain is d = 2.",
+      "clause": "universal-domain-and-hypotheses",
+      "conclusion": "All admissible triples are asked to satisfy the same half bound. There is no existential qualification on the choice of H or ρ.",
+      "definitions": "Choosing orthonormal coordinates identifies a finite complex system with matrices indexed on Fin d. Non-stationarity is the inequality of the two matrix products.",
+      "dependencies": "These conditions use standard finite complex matrix types and operations from Mathlib. They do not depend on the downstream TrureTuring disproof.",
+      "hypotheses": "The Hamiltonian is Hermitian, the density matrix is positive semidefinite and trace one, and their commutator is nonzero. No spectral simplicity or purity is required.",
+      "nonvacuity": "For d = 2, diag(0,1) and the projector onto (1,1)/√2 give a Hermitian Hamiltonian and a unit-trace positive state with nonzero commutator.",
+      "quantifiers": "The source asks whether the bound holds for finite non-stationary systems. Lean universally binds d and both matrices before taking the three hypotheses.",
+      "scope_and_credit": "Solfanelli, Buffoni, Cuccoli and Campisi posed the unrestricted finite-dimensional non-stationary question in §3.1, p. 8, after Eq. (41).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient density matrices are allowed. With no matrix entries, the trace is zero and the normalization fails in dimension zero.",
+      "clause": "density-matrix",
+      "conclusion": "This clause specifies the allowed initial matrices for the non-stationary inequality. The proof candidate forwards the same conjunction to the upstream claim.",
+      "definitions": "A density matrix is positive semidefinite with trace one, exactly the conjunction in Lean. Positive semidefiniteness here includes self-adjointness.",
+      "dependencies": "The clause uses Mathlib matrix positive semidefiniteness and trace. These express the positivity and normalization of the state spectrum used in the source.",
+      "hypotheses": "The two density conditions are required jointly before the noncommutation test. The statement permits both mixed and pure initial states.",
+      "nonvacuity": "Orthogonal projection onto any unit vector has trace one and is positive semidefinite. A unit vector with support in distinct eigenspaces supplies noncommuting examples.",
+      "quantifiers": "The density hypothesis applies to each universally quantified initial ρ. Neither the Hamiltonian nor the final energies are subject to trace normalization.",
+      "scope_and_credit": "The state convention is the density-matrix normalization of the source, visible in §2, Eq. (6), and the nonnegative normalized populations in §4.1, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression stays valid for a singular state or a Hamiltonian with degenerate or negative eigenvalues. The source imposes no strict spectral constraints.",
+      "clause": "energy-functional",
+      "conclusion": "This energy is the common quantity optimized for both operations. The real-part convention preserves the numerical value of the expectation used in Eq. (4).",
+      "definitions": "The energy is the real part of the trace of H times the state. For Hermitian inputs, conjugation reverses the product order and trace cyclicity yields the original trace.",
+      "dependencies": "The Lean definition uses ordinary matrix multiplication, trace, and Complex.re. Its correspondence with the physical energy follows from trace cyclicity and Hermitian adjoints.",
+      "hypotheses": "The real trace interpretation applies to the Hermitian Hamiltonian and each Hermitian state. Both of the operations in the target preserve Hermiticity.",
+      "nonvacuity": "The Hermitian trace expression is defined for each admissible initial state and its two types of final states, including pure input states.",
+      "quantifiers": "For the fixed Hamiltonian the energy function applies to the initial state and to each possible final state of either operation.",
+      "scope_and_credit": "In §2, Eq. (4), the source writes the energy expectation as Tr(Hσ). Its work convention is final minus initial, and extraction reverses the difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No fixed relationship to the eigenbases of H or ρ is imposed. Basis permutations and column phases preserve the available channels and need no separate choice.",
+      "clause": "unitary-columns-and-rank-one-projectors",
+      "conclusion": "The projector built in Lean agrees with π_k of Eq. (12), and the unitary parameter realizes every complete rank-one projective measurement in Eq. (11).",
+      "definitions": "Matrix.vecMulVec of a column and its entrywise conjugate builds the outer product u_k u_k†, with row and column coordinates in the correct order.",
+      "dependencies": "The representation uses finite unitary matrices and outer products. Orthogonality and completeness follow from the unitary identities for U and its conjugate transpose.",
+      "hypotheses": "Unitary columns have norm one and are mutually orthogonal, giving a complete family of pairwise orthogonal rank-one projectors with sum equal to the identity.",
+      "nonvacuity": "The identity unitary gives the coordinate projections in every positive dimension. Every admissible system consequently has at least one measurement option.",
+      "quantifiers": "Every unitary and every column index k in Fin d is allowed. The columns of a unitary range over every ordered orthonormal basis as U varies.",
+      "scope_and_credit": "The paper assumes rank one in §3, Eq. (12). Its later mention of higher-rank projectors is a separate research direction and is outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-probability outcome contributes a zero summand and needs no division by a probability. There is no postselection or additional measurement round.",
+      "clause": "nonselective-measurement",
+      "conclusion": "The Lean sum over Fin d represents the complete post-measurement state in Eq. (11). Its final energy is the quantity considered in non-stationary Eq. (40).",
+      "definitions": "The two copies of each orthogonal projector sandwich ρ. Their finite sum is the non-selective post-measurement state of Eq. (11).",
+      "dependencies": "This definition depends on the column projector and finite summation. Eq. (40) expresses the resulting energy in the eigenbases without changing the channel.",
+      "hypotheses": "The same unitary determines the complete rank-one family. The input initial state satisfies the target density condition, and the output remains a density matrix.",
+      "nonvacuity": "The identity choice of U gives dephasing in the coordinate basis. This channel is defined for every input matrix and valid for every allowed state.",
+      "quantifiers": "The operation sums over all d columns of one arbitrary unitary, with no conditioning on, or optimization over, individual measurement outcomes.",
+      "scope_and_credit": "Equations (11)–(12) specify the operation, and Eq. (40) applies it in the noncommuting case. Both are from the cited four-author paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied minima leave the optimal value unchanged and need no uniqueness assumption. Zero extraction is allowed, with no division by an optimum.",
+      "clause": "two-optimal-extractions",
+      "conclusion": "Subtracting the minimum final energy maximizes extracted energy with the correct sign. Lean uses sInf for the same value and uses the same initial energy in both definitions.",
+      "definitions": "Each quantity is the common initial energy minus the infimum of the corresponding final energies. Compactness of the finite-dimensional unitary group and continuity of trace, multiplication and adjoints make both infima attained minima.",
+      "dependencies": "The energy, measurement map, finiteness of d, and compactness of U(d) justify replacing minima by real infima. These do not require a chosen optimal basis.",
+      "hypotheses": "Unitaries act on the same finite space as the initial density matrix. The measurement channel uses complete rank-one projectors and the unitary channel acts by VρV†.",
+      "nonvacuity": "The identity is an element of each unitary parameter space. The continuous energy functions on these nonempty compact domains have nonempty bounded images.",
+      "quantifiers": "For each fixed d, H and ρ, both energy sets range over the full complex unitary group. Measurement U and evolution V are independent optimization variables.",
+      "scope_and_credit": "Equations (3)–(4) and (11)–(12) describe the two physical procedures. Equations (39)–(40) describe their end energies for a non-stationary state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is consistent with the bound. Section 4.2 gives equality for two-level systems, while the stationary half bound in Eq. (38) has a different hypothesis.",
+      "clause": "half-bound-direction",
+      "conclusion": "Lean fixes the non-strict inequality M ≤ W/2, in the orientation asked after Eq. (41). The candidate supplies wishpool_disproof at the negation of that proposition.",
+      "definitions": "The left side is metrotropy from rank-one projective measurement and the right side is one half of ergotropy from unitary evolution, both for the same H and ρ.",
+      "dependencies": "The proposition uses only its two explicitly defined optima over real energies. The optional disproof bridges these to the fixed upstream optima and applies result.",
+      "hypotheses": "The clause applies under precisely the Hermitian, trace-one positive semidefinite, and noncommutation hypotheses bound just above it in Lean.",
+      "nonvacuity": "The non-stationary hypotheses admit examples already in dimension two. The fixed result uses an admissible dimension-four pure state to violate the inequality.",
+      "quantifiers": "Every triple obeying the listed hypotheses must satisfy the inequality for the target to hold. A single admissible violating triple suffices to refute it.",
+      "scope_and_credit": "The four paper authors posed the open question in 2019. TrureTuring supplies the separate formal refutation of exactly this universal non-stationary bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9901fde08c71818c7b68c66869d1681f8dab33cab9d7dea37cd38f5b4b8f4a5d",
+  "repository": "lean4human/L4H-20261209-181315-7680-MetrotropyHalfErgotropy",
+  "reviewer_operation": "site-review-LXElOyu-MKY-ZWQHJrjAXG-W4CUlw8EhMRjRFTU3Vfs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence after Eq. (41) asks one universal comparison for non-stationary finite quantum systems. The clauses account for its entire domain, initial-state hypotheses, the energy functional, the complete non-selective rank-one measurement, each optimization and the precise inequality. Eqs. (3)–(4) and (11)–(12) determine the operations, and Eqs. (39)–(40) express their non-stationary final energies. The stationary result of Eq. (38) and the two-level equality in §4.2 do not settle the universal question. The next sentence describes computing non-stationary metrotropy and allowing higher-rank projectors as separate directions.",
+  "source_digest": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf",
+  "target_id": "proposition"
+}
