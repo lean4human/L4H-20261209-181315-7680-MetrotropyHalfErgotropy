@@ -24,6 +24,30 @@
           "value": "这个问题考察，当状态与哈密顿量不对易时，定态结论中的二分之一因子是否仍限制投影测量可提取的能量。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses exclude d = 0 by trace and d = 1 by commutation. Mixed and pure states are allowed, and the non-strict inequality allows equality.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts metrotropy H ρ ≤ ergotropy H ρ / 2 universally under those hypotheses, preserving the positive proposition that the paper asks about.",
+          "correspondence": "Eqs. (3)–(4), (11)–(12), and (39)–(40) define the same energies and endpoints. Orthonormal bases are exactly the columns of unitaries and both continuous final energies attain minima on U(d).",
+          "definitions": "Energy is Re Tr(Hσ). The measurement consists of a complete orthonormal basis of rank-one projectors with the result discarded. The competing operation is arbitrary unitary conjugation.",
+          "hypotheses": "Take a finite-dimensional complex Hilbert space, a Hermitian Hamiltonian and a positive semidefinite trace-one initial state that does not commute with the Hamiltonian.",
+          "reviewer": "site-review-LXElOyu-MKY-ZWQHJrjAXG-W4CUlw8EhMRjRFTU3Vfs",
+          "scope": "The target concerns complete rank-one non-selective measurements on finite systems. The stationary theorem, two-level result and higher-rank research direction have distinct scopes.",
+          "source_statement": "In §3.1, p. 8, the first sentence after Eq. (41) asks whether M ≤ W/2 holds when [H,ρ] is nonzero. The frozen prose states the question for every finite system."
+        },
+        "dependencies": "The frozen target imports Mathlib. The mathematical correspondence uses trace cyclicity, the unitary description of orthonormal bases, and continuity and compactness for both infima.",
+        "domains": "Matrices over ℂ indexed on Fin d represent all finite complex systems. The two optimizations separately range over all elements of Matrix.unitaryGroup (Fin d) ℂ.",
+        "evidence": {
+          "audit_sha256": "d270fe38391314a9e42619be41ce05c10d12a13aec7a1e8cd70aa4e62f113edb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9901fde08c71818c7b68c66869d1681f8dab33cab9d7dea37cd38f5b4b8f4a5d"
+        },
+        "nonvacuity": "In dimension two a rank-one projector onto (1,1)/√2 is a density matrix and fails to commute with diag(0,1). Thus the non-stationary hypotheses are jointly satisfiable.",
+        "preparer": "site-publication-3a66e92d8f6e8dfc9872342209c9776c7c74ffa8",
+        "reviewer": "site-review-LXElOyu-MKY-ZWQHJrjAXG-W4CUlw8EhMRjRFTU3Vfs",
+        "source_sha256": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf",
+        "target_digest": "c222a00683b6a9292065e9af819b9757b2249732cd93fffb2499af12615905ae"
+      },
       "source": {
         "authors": [
           "Andrea Solfanelli",
@@ -37,7 +61,7 @@
         "revision": "3a66e92d8f6e8dfc9872342209c9776c7c74ffa8",
         "sha256": "67b24af297086e23838abd4a5d06b40fd2b3c1f2def9b4e12b2747bdb02a9ebf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c222a00683b6a9292065e9af819b9757b2249732cd93fffb2499af12615905ae"
     }
   }
